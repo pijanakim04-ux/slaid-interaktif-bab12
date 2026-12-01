@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 12 Pengendalian Data - Matematik Tingkatan 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fon Google Fredoka & Plus Jakarta Sans untuk kebolehbacaan tinggi di projektor kelas -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdfbff;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(236, 72, 153, 0.14) 0px, transparent 48%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.16) 0px, transparent 48%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+                radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.14) 0px, transparent 48%),
+                radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animasi Slaid */
+        .slide-container {
+            display: none;
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .slide-container.active {
+            display: block;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Animasi Terapung */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+        .animate-float {
+            animation: float 3.2s ease-in-out infinite;
+        }
+
+        /* Animasi Pop & Gegaran */
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            60% { transform: scale(1.02); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s ease-out forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* Buih Peta Buih Interaktif */
+        .bubble-node {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .bubble-node:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 26px -8px rgba(79, 70, 229, 0.25);
+        }
+
+        /* Penunjuk Roda Putaran */
+        .wheel-pointer {
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 30px solid #dc2626;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.3));
+        }
+
+        /* Konfeti Pelangi */
+        .confetti-piece {
+            position: fixed;
+            width: 11px;
+            height: 11px;
+            top: -12px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall 2.5s linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Gaya Gundalan SVG */
+        .tally-group {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 6px;
+            padding: 2px 5px;
+            background: #ffffff;
+            border-radius: 6px;
+            border: 1.5px solid #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-950 flex flex-col justify-between">
+
+    <!-- ========================================================= -->
+    <!-- BAR NAVIGASI ATAS                                         -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-purple-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <!-- Lencana Tajuk Utama -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="goToSlide(0)">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-600 to-sky-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                    <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 block">Matematik Tingkatan 1 • Bab 12</span>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-950 leading-tight">Bab 12 Pengendalian Data</h1>
+                </div>
+            </div>
+
+            <!-- Kawalan Bunyi Sintetik -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="px-3.5 py-2 rounded-xl bg-purple-100 border-2 border-purple-300 text-purple-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4 text-purple-700"></i>
+                    <span id="topSlideIndicator">Slaid 1 / 7</span>
+                </div>
+
+                <button id="toggleSoundBtn" onclick="toggleMute()" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm" title="Kesan Bunyi">
+                    <span id="soundIconWrap"><i data-lucide="volume-2" class="w-4 h-4 text-emerald-700"></i></span>
+                    <span id="soundLabel">Bunyi: Hidup</span>
+                </button>
+            </div>
+        </div>
+        <!-- Bar Kemajuan -->
+        <div class="w-full bg-slate-200 h-2.5">
+            <div id="progressBar" class="bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-500 to-indigo-600 h-2.5 transition-all duration-500" style="width: 14.28%"></div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- KANDUNGAN UTAMA 7 SLAID                                   -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- SLAID 1: MUKA HADAPAN                                     -->
+        <!-- ========================================================= -->
+        <section id="slide-0" class="slide-container active">
+            <div class="bg-gradient-to-br from-purple-200 via-pink-100 to-sky-200 rounded-3xl p-8 sm:p-14 shadow-xl border-4 border-purple-500 text-center relative overflow-hidden">
+                <div class="relative z-10 max-w-4xl mx-auto">
+                    <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-purple-700 text-white font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-md mb-6">
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-300"></i>
+                        <span>Matematik Tingkatan 1 • KSSM</span>
+                    </span>
+
+                    <div class="flex justify-center gap-4 sm:gap-6 mb-7">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-pink-500 text-white flex items-center justify-center shadow-lg animate-float border-2 border-white">
+                            <i data-lucide="bar-chart-3" class="w-9 h-9"></i>
+                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg animate-float border-2 border-white" style="animation-delay: 0.35s;">
+                            <i data-lucide="table" class="w-9 h-9"></i>
+                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-lg animate-float border-2 border-white" style="animation-delay: 0.7s;">
+                            <i data-lucide="pie-chart" class="w-9 h-9"></i>
+                        </div>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-950 tracking-tight mb-6 leading-tight">
+                        Bab 12: Pengendalian Data
+                    </h1>
+
+                    <div class="bg-white/95 rounded-2xl p-6 sm:p-7 border-3 border-purple-400 shadow-md mb-8">
+                        <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-purple-700 block mb-1">Subtopik Pembelajaran</span>
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-950 leading-snug">
+                            12.1 Proses Pengumpulan, Pengorganisasian dan Perwakilan Data, serta Pentafsiran Perwakilan Data
+                        </p>
+                    </div>
+
+                    <button onclick="changeSlide(1)" class="px-9 py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-rose-500 hover:from-purple-700 hover:to-rose-600 text-white font-extrabold text-xl sm:text-2xl shadow-xl shadow-purple-500/30 transform hover:scale-105 active:scale-95 transition inline-flex items-center gap-3 border-2 border-white">
+                        <span>Mula Pembelajaran</span>
+                        <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLAID 2: STANDARD PEMBELAJARAN & KRITERIA KEJAYAAN        -->
+        <!-- ========================================================= -->
+        <section id="slide-1" class="slide-container">
+            <div class="mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-emerald-200 border-2 border-emerald-500 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Slaid 2 • Objektif Pembelajaran Hari Ini</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 mt-2">Standard Pembelajaran & Kriteria Kejayaan</h2>
+            </div>
+
+            <!-- Standard Pembelajaran 12.1.2 -->
+            <div class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 rounded-3xl p-7 sm:p-9 text-white shadow-xl border-4 border-purple-300 mb-8">
+                <div class="flex items-start gap-4 sm:gap-5">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center flex-shrink-0 shadow-md">
+                        <i data-lucide="target" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-amber-200 font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-2">
+                            Standard Pembelajaran 12.1.2
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
+                            Mengklasifikasikan data kepada <span class="text-amber-300 underline">data kategori</span> atau <span class="text-cyan-300 underline">data numerik</span> dan <span class="text-emerald-300 underline">membina jadual kekerapan</span>.
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Kriteria Kejayaan -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-emerald-400">
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-950 mb-6 flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </span>
+                    <span>Kriteria Kejayaan:</span>
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-pink-50 border-2 border-pink-400 shadow-sm">
+                        <span class="w-12 h-12 rounded-2xl bg-pink-600 text-white font-extrabold text-2xl flex items-center justify-center flex-shrink-0 shadow-sm">1</span>
+                        <p class="text-lg sm:text-2xl font-bold text-slate-950 pt-1 leading-snug">
+                            Mengenal pasti sekurang-kurangnya <strong>4 daripada 5</strong> jenis data kategori dan numerik dengan betul.
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-sky-50 border-2 border-sky-400 shadow-sm">
+                        <span class="w-12 h-12 rounded-2xl bg-sky-600 text-white font-extrabold text-2xl flex items-center justify-center flex-shrink-0 shadow-sm">2</span>
+                        <p class="text-lg sm:text-2xl font-bold text-slate-950 pt-1 leading-snug">
+                            Menentukan sekurang-kurangnya <strong>satu contoh data diskret</strong> dan <strong>satu contoh data selanjar</strong> dengan betul.
+                        </p>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-amber-50 border-2 border-amber-400 shadow-sm">
+                        <span class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-2xl flex items-center justify-center flex-shrink-0 shadow-sm">3</span>
+                        <p class="text-lg sm:text-2xl font-bold text-slate-950 pt-1 leading-snug">
+                            Membina <strong>jadual kekerapan</strong> yang mengandungi <strong>data, gundalan dan kekerapan</strong> berdasarkan data yang dikumpulkan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLAID 3: IMBAS KEMBALI — PETA BUIH (BUBBLE MAP)           -->
+        <!-- ========================================================= -->
+        <section id="slide-2" class="slide-container">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="px-4 py-1.5 rounded-full bg-cyan-200 border-2 border-cyan-500 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Slaid 3 • Imbas Kembali (Peta Buih)</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 mt-2">Peta Buih: Soalan Statistik & Kaedah Pengumpulan Data</h2>
+                </div>
+                <span class="px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-amber-600"></i>
+                    <span>Klik mana-mana buih untuk lihat butiran & contoh</span>
+                </span>
+            </div>
+
+            <div class="bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-cyan-400 relative overflow-hidden">
+                <!-- Garisan Penghubung SVG (Paparan Desktop) -->
+                <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 520" preserveAspectRatio="none">
+                    <line x1="500" y1="260" x2="500" y2="85" stroke="#06b6d4" stroke-width="5" stroke-dasharray="10 6" />
+                    <line x1="500" y1="260" x2="195" y2="175" stroke="#ec4899" stroke-width="5" stroke-dasharray="10 6" />
+                    <line x1="500" y1="260" x2="805" y2="175" stroke="#0ea5e9" stroke-width="5" stroke-dasharray="10 6" />
+                    <line x1="500" y1="260" x2="225" y2="415" stroke="#f59e0b" stroke-width="5" stroke-dasharray="10 6" />
+                    <line x1="500" y1="260" x2="775" y2="415" stroke="#10b981" stroke-width="5" stroke-dasharray="10 6" />
+                </svg>
+
+                <!-- Susun Atur 5 Buih Luar + 1 Buih Pusat -->
+                <div class="relative z-10 flex flex-col items-center gap-6">
+                    <!-- Baris Atas: Buih 1 (Soalan Statistik) -->
+                    <button onclick="selectBubble(0)" class="bubble-node cursor-pointer w-full max-w-md rounded-full bg-gradient-to-br from-cyan-100 to-sky-200 border-4 border-cyan-500 px-7 py-4 text-center shadow-lg">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-cyan-600 text-white text-xs font-extrabold uppercase mb-1">Konsep Asas</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">Soalan Statistik</h3>
+                        <p class="text-xs sm:text-sm font-bold text-cyan-950 mt-0.5">Dijawab dengan mengumpul data & mempunyai keragaman data</p>
+                    </button>
+
+                    <!-- Baris Tengah: Buih 2 — BUIH PUSAT — Buih 3 -->
+                    <div class="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <!-- Buih 2: Temu Bual -->
+                        <button onclick="selectBubble(1)" class="bubble-node cursor-pointer rounded-full bg-gradient-to-br from-pink-100 to-rose-200 border-4 border-pink-500 px-6 py-4 text-center shadow-lg">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-pink-600 text-white text-xs font-extrabold uppercase mb-1">Kaedah 1</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center justify-center gap-2">
+                                <i data-lucide="messages-square" class="w-5 h-5 text-pink-600"></i>
+                                <span>Temu bual</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm font-bold text-pink-950 mt-0.5">Menyoal responden secara bersemuka / lisan</p>
+                        </button>
+
+                        <!-- BUIH TENGAH (PUSAT) -->
+                        <div class="mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 border-8 border-amber-300 text-white flex flex-col items-center justify-center p-6 text-center shadow-2xl">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center mb-2 shadow-md">
+                                <i data-lucide="network" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-200">Peta Buih</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight mt-1">12.1.1 Pengumpulan Data</h3>
+                        </div>
+
+                        <!-- Buih 3: Tinjauan -->
+                        <button onclick="selectBubble(2)" class="bubble-node cursor-pointer rounded-full bg-gradient-to-br from-sky-100 to-indigo-200 border-4 border-sky-500 px-6 py-4 text-center shadow-lg">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold uppercase mb-1">Kaedah 2</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center justify-center gap-2">
+                                <i data-lucide="clipboard-check" class="w-5 h-5 text-sky-600"></i>
+                                <span>Tinjauan</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm font-bold text-sky-950 mt-0.5">Mengedarkan borang soal selidik bertulis</p>
+                        </button>
+                    </div>
+
+                    <!-- Baris Bawah: Buih 4 & Buih 5 -->
+                    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Buih 4: Pemerhatian -->
+                        <button onclick="selectBubble(3)" class="bubble-node cursor-pointer rounded-full bg-gradient-to-br from-amber-100 to-yellow-200 border-4 border-amber-500 px-6 py-4 text-center shadow-lg">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-600 text-white text-xs font-extrabold uppercase mb-1">Kaedah 3</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center justify-center gap-2">
+                                <i data-lucide="eye" class="w-5 h-5 text-amber-700"></i>
+                                <span>Pemerhatian</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm font-bold text-amber-950 mt-0.5">Memerhati & merekod tanpa mengganggu subjek</p>
+                        </button>
+
+                        <!-- Buih 5: Eksperimen -->
+                        <button onclick="selectBubble(4)" class="bubble-node cursor-pointer rounded-full bg-gradient-to-br from-emerald-100 to-teal-200 border-4 border-emerald-500 px-6 py-4 text-center shadow-lg">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold uppercase mb-1">Kaedah 4</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center justify-center gap-2">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-700"></i>
+                                <span>Eksperimen</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm font-bold text-emerald-950 mt-0.5">Menjalankan ujian atau penyiasatan saintifik</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Paparan Butiran & Contoh Buih -->
+                <div id="bubbleDetailPanel" class="mt-8 bg-gradient-to-r from-slate-50 via-purple-50 to-amber-50 rounded-2xl p-5 sm:p-6 border-4 border-purple-400 shadow-md">
+                    <div class="flex items-start gap-4">
+                        <div id="bubbleDetailIcon" class="w-12 h-12 rounded-2xl bg-cyan-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                            <i data-lucide="help-circle" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <span id="bubbleDetailTag" class="text-xs font-extrabold uppercase tracking-wider text-purple-700">Butiran Buih Dipilih</span>
+                            <h4 id="bubbleDetailTitle" class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-0.5">Soalan Statistik</h4>
+                            <p id="bubbleDetailDesc" class="text-base sm:text-lg font-bold text-slate-800 mt-1.5">
+                                Soalan yang boleh dijawab dengan mengumpul data dan terdapat keragaman atau kebolehubahan dalam data tersebut.
+                            </p>
+                            <div id="bubbleDetailExample" class="mt-3 p-4 rounded-xl bg-white border-2 border-cyan-400 text-sm sm:text-base font-extrabold text-slate-950 space-y-1">
+                                <span class="text-cyan-700 uppercase text-xs block">Contoh & Bukan Contoh dalam Nota:</span>
+                                <p class="text-emerald-900">✓ <strong>Soalan Statistik:</strong> "Berapakah tinggi murid dalam Kelas 1 Amanah?" (150 cm, 156 cm, 164 cm...)</p>
+                                <p class="text-emerald-900">✓ <strong>Soalan Statistik:</strong> "Apakah makanan kegemaran murid Kelas 1 Amanah?" (Nasi lemak, mi goreng, laksa...)</p>
+                                <p class="text-rose-800">✗ <strong>Bukan Soalan Statistik:</strong> "Berapakah tinggi Rosmee?" (Hanya 1 nilai tunggal, tiada keragaman data)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLAID 4: KLASIFIKASI DATA (BERPERINGKAT)                  -->
+        <!-- ========================================================= -->
+        <section id="slide-3" class="slide-container">
+            <div class="mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-rose-200 border-2 border-rose-500 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Slaid 4 • Klasifikasi Data</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 mt-2">Data Kategori & Data Numerik</h2>
+            </div>
+
+            <!-- Bahagian 1: Data Kategori & Data Numerik -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+                <!-- Data Kategori -->
+                <div class="bg-pink-50 rounded-3xl p-6 sm:p-8 border-4 border-pink-400 shadow-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-600 text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="tags" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-950">Data Kategori</h3>
+                    </div>
+                    <ul class="space-y-3 text-lg sm:text-xl font-bold text-slate-950">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-pink-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Mengukur <strong>ciri-ciri</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-pink-600 flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Tidak boleh diukur secara berangka</strong>, tetapi boleh dihuraikan.</span>
+                        </li>
+                    </ul>
+                    <div id="catExamplesBox" class="hidden mt-5 bg-white p-4 rounded-2xl border-2 border-pink-400 animate-pop">
+                        <span class="text-xs font-extrabold uppercase text-pink-700 block mb-1">Contoh Data Kategori:</span>
+                        <p class="text-base sm:text-lg font-extrabold text-slate-950">
+                            Jantina, warna kereta, perisa gula-gula, kumpulan darah, punca kemalangan di jalan raya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Data Numerik -->
+                <div class="bg-sky-50 rounded-3xl p-6 sm:p-8 border-4 border-sky-400 shadow-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="hash" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-950">Data Numerik</h3>
+                    </div>
+                    <ul class="space-y-3 text-lg sm:text-xl font-bold text-slate-950">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Mengukur <strong>kuantiti</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-sky-600 flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Diukur menggunakan angka</strong>.</span>
+                        </li>
+                    </ul>
+                    <div id="numExamplesBox" class="hidden mt-5 bg-white p-4 rounded-2xl border-2 border-sky-400 animate-pop">
+                        <span class="text-xs font-extrabold uppercase text-sky-700 block mb-1">Contoh Data Numerik:</span>
+                        <p class="text-base sm:text-lg font-extrabold text-slate-950">
+                            Bilangan buku yang dibaca seminggu, tinggi pemain badminton, masa bersenam, suhu badan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Butang Kawalan Bahagian 1 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button id="revealDataExamplesBtn" onclick="revealDataExamples()" class="px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-lg sm:text-xl border-2 border-amber-600 shadow-md flex items-center gap-2.5 transition transform hover:scale-105">
+                    <i data-lucide="eye" class="w-6 h-6"></i>
+                    <span>Lihat Contoh</span>
+                </button>
+                <button id="revealNumericTypesBtn" onclick="revealNumericSubtypes()" class="hidden px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-lg sm:text-xl border-2 border-white shadow-lg flex items-center gap-2.5 transition transform hover:scale-105">
+                    <span>Seterusnya: Pecahan Data Numerik (Diskret & Selanjar)</span>
+                    <i data-lucide="arrow-down" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Bahagian 2: Data Diskret & Data Selanjar (Poin Maksud & Ciri dahulu + Butang Lihat Contoh berasingan) -->
+            <div id="numericSubtypesSection" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-indigo-400 animate-pop">
+                <div class="text-center mb-6">
+                    <span class="px-4 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs sm:text-sm uppercase">Pecahan Data Numerik</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-950 mt-2">Data Diskret & Data Selanjar</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Kad Data Diskret -->
+                    <div class="bg-emerald-50 rounded-2xl p-6 border-4 border-emerald-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-2xl font-extrabold text-emerald-950">1. Data Diskret</h4>
+                                <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Unit Keseluruhan</span>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 block mb-2">Maksud & Ciri-ciri:</span>
+                            <ul class="space-y-2.5 text-base sm:text-lg font-bold text-slate-950 mb-5">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 mt-2 flex-shrink-0"></span>
+                                    <span>Diukur dalam <strong>unit keseluruhan</strong> (nombor bulat).</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 mt-2 flex-shrink-0"></span>
+                                    <span>Nilai diperoleh melalui proses <strong>pengiraan / membilang</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 mt-2 flex-shrink-0"></span>
+                                    <span><strong>Tidak mempunyai nilai perpuluhan</strong> atau pecahan di antaranya.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <button id="btn-diskret-example" onclick="revealSubtypeExample('diskret')" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-sm flex items-center justify-center gap-2 transition">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                                <span>Lihat Contoh Data Diskret</span>
+                            </button>
+                            <div id="diskret-example-box" class="hidden mt-3 bg-white p-4 rounded-xl border-2 border-emerald-400 animate-pop">
+                                <span class="text-xs font-extrabold uppercase text-emerald-700 block mb-1">Contoh Data Diskret:</span>
+                                <p class="text-base sm:text-lg font-extrabold text-slate-950 leading-relaxed">
+                                    • Bilangan ahli dalam satu keluarga ialah <strong>6 orang</strong>.<br>
+                                    • Bilangan pokok yang ditanam di setiap daerah.<br>
+                                    • Bilangan buku yang dibaca seminggu.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kad Data Selanjar -->
+                    <div class="bg-amber-50 rounded-2xl p-6 border-4 border-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="text-2xl font-extrabold text-amber-950">2. Data Selanjar</h4>
+                                <span class="px-3 py-1 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">Skala Berterusan</span>
+                            </div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 block mb-2">Maksud & Ciri-ciri:</span>
+                            <ul class="space-y-2.5 text-base sm:text-lg font-bold text-slate-950 mb-5">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600 mt-2 flex-shrink-0"></span>
+                                    <span>Diukur mengikut <strong>skala yang berterusan</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600 mt-2 flex-shrink-0"></span>
+                                    <span>Nilai diperoleh melalui <strong>pengukuran alat</strong> (pembaris, penimbang, termometer, jam randik).</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600 mt-2 flex-shrink-0"></span>
+                                    <span>Boleh mengambil sebarang nilai termasuk <strong>nilai perpuluhan atau pecahan</strong>.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <button id="btn-selanjar-example" onclick="revealSubtypeExample('selanjar')" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-base shadow-sm flex items-center justify-center gap-2 transition">
+                                <i data-lucide="eye" class="w-5 h-5"></i>
+                                <span>Lihat Contoh Data Selanjar</span>
+                            </button>
+                            <div id="selanjar-example-box" class="hidden mt-3 bg-white p-4 rounded-xl border-2 border-amber-400 animate-pop">
+                                <span class="text-xs font-extrabold uppercase text-amber-800 block mb-1">Contoh Data Selanjar:</span>
+                                <p class="text-base sm:text-lg font-extrabold text-slate-950 leading-relaxed">
+                                    • Jisim badan murid-murid ialah <strong>53 kg, 56.2 kg dan 66.5 kg</strong>.<br>
+                                    • Suhu badan setiap murid (cth: 36.8 °C).<br>
+                                    • Tinggi murid (cth: 156.4 cm).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLAID 5: KUIZ INTERAKTIF (5 SOALAN + ANIMASI & BUNYI)     -->
+        <!-- ========================================================= -->
+        <section id="slide-4" class="slide-container">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="px-4 py-1.5 rounded-full bg-indigo-200 border-2 border-indigo-500 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Slaid 5 • Kuiz Interaktif</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 mt-2">Uji Pemahaman Klasifikasi Data</h2>
+                </div>
+                <div class="px-5 py-2.5 rounded-2xl bg-amber-300 border-2 border-amber-500 text-slate-950 font-extrabold text-base sm:text-lg shadow-sm">
+                    Skor: <span id="quizScoreBadge">0</span> / 5
+                </div>
+            </div>
+
+            <div id="quizCardContainer" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-indigo-400 max-w-4xl mx-auto">
+                <div id="quizActiveView">
+                    <div class="flex items-center justify-between text-sm sm:text-base font-extrabold text-indigo-700 mb-3">
+                        <span id="quizProgressText">Soalan 1 daripada 5</span>
+                        <span>Pilih jenis data yang tepat:</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 rounded-2xl p-6 sm:p-8 border-2 border-indigo-300 text-center mb-7">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 block mb-2">Klasifikasikan Data Berikut:</span>
+                        <h3 id="quizQuestionText" class="text-2xl sm:text-4xl font-extrabold text-slate-950"></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <button onclick="submitQuizAnswer('kategori')" class="quiz-opt-btn p-5 rounded-2xl bg-pink-100 hover:bg-pink-200 border-3 border-pink-400 text-slate-950 font-extrabold text-lg sm:text-xl shadow-sm transition transform hover:scale-103 flex flex-col items-center gap-2">
+                            <i data-lucide="tags" class="w-7 h-7 text-pink-600"></i>
+                            <span>Data Kategori</span>
+                        </button>
+                        <button onclick="submitQuizAnswer('diskret')" class="quiz-opt-btn p-5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-3 border-emerald-400 text-slate-950 font-extrabold text-lg sm:text-xl shadow-sm transition transform hover:scale-103 flex flex-col items-center gap-2">
+                            <i data-lucide="list-ordered" class="w-7 h-7 text-emerald-600"></i>
+                            <span>Data Numerik (Diskret)</span>
+                        </button>
+                        <button onclick="submitQuizAnswer('selanjar')" class="quiz-opt-btn p-5 rounded-2xl bg-sky-100 hover:bg-sky-200 border-3 border-sky-400 text-slate-950 font-extrabold text-lg sm:text-xl shadow-sm transition transform hover:scale-103 flex flex-col items-center gap-2">
+                            <i data-lucide="ruler" class="w-7 h-7 text-sky-600"></i>
+                            <span>Data Numerik (Selanjar)</span>
+                        </button>
+                    </div>
+
+                    <div id="quizFeedbackBox" class="hidden rounded-2xl p-5 border-4 mb-5">
+                        <div class="flex items-start gap-3">
+                            <div id="quizFeedbackIcon" class="mt-0.5 flex-shrink-0"></div>
+                            <div>
+                                <h4 id="quizFeedbackTitle" class="text-xl sm:text-2xl font-extrabold"></h4>
+                                <p id="quizFeedbackDesc" class="text-base sm:text-lg font-bold mt-1"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <button id="nextQuizBtn" onclick="nextQuizQuestion()" class="hidden px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-lg shadow-md inline-flex items-center gap-2 transition">
+                            <span>Soalan Seterusnya</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Keputusan Akhir Kuiz -->
+                <div id="quizResultView" class="hidden text-center py-6">
+                    <div id="quizResultBadgeIcon" class="w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-5 shadow-lg"></div>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-2">Kuiz Selesai!</h3>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mb-4">
+                        Skor Akhir: <span id="finalQuizScore">0</span> / 5
+                    </p>
+                    <div id="criteriaAchievementMsg" class="max-w-xl mx-auto p-5 rounded-2xl border-2 font-bold text-lg sm:text-xl mb-7"></div>
+                    <button onclick="restartQuiz()" class="px-8 py-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-lg border-2 border-amber-600 shadow-md inline-flex items-center gap-2 transition">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        <span>Ulang Kuiz Semula</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLAID 6: MEMBINA JADUAL KEKERAPAN (4 LANGKAH & JADUAL)    -->
+        <!-- ========================================================= -->
+        <section id="slide-5" class="slide-container">
+            <div class="mb-6">
+                <span class="px-4 py-1.5 rounded-full bg-teal-200 border-2 border-teal-500 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Slaid 6 • Membina Jadual Kekerapan</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 mt-2">4 Langkah Membina Jadual Kekerapan</h2>
+            </div>
+
+            <!-- 4 Langkah Membina Jadual Kekerapan dengan Kontras Tinggi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <div class="bg-white rounded-3xl p-6 border-4 border-teal-500 shadow-md">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-11 h-11 rounded-2xl bg-teal-600 text-white font-extrabold text-xl flex items-center justify-center shadow-sm">1</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">Langkah 1: Bina Jadual 3 Lajur</h3>
+                    </div>
+                    <p class="text-[19px] font-bold text-slate-950 leading-snug">
+                        Bina jadual dengan 3 lajur iaitu <strong>Lajur 1 (Nilai data atau kategori data)</strong>, <strong>Lajur 2 (Gundalan)</strong>, dan <strong>Lajur 3 (Kekerapan)</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border-4 border-amber-500 shadow-md">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow-sm">2</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">Langkah 2: Susun Nilai / Kategori Data</h3>
+                    </div>
+                    <p class="text-[19px] font-bold text-slate-950 leading-snug">
+                        Susun <strong>nilai atau kategori data secara tertib menaik atau mengikut kategori</strong> dalam <strong>Lajur 1</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border-4 border-purple-500 shadow-md">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-11 h-11 rounded-2xl bg-purple-600 text-white font-extrabold text-xl flex items-center justify-center shadow-sm">3</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">Langkah 3: Tandakan Gundalan & Kekerapan</h3>
+                    </div>
+                    <p class="text-[19px] font-bold text-slate-950 leading-snug">
+                        Tandakan gundalan (<span class="font-mono font-extrabold text-rose-600">||||</span> dengan garis menyerong bagi setiap kumpulan 5) dalam <strong>Lajur 2</strong> bagi setiap data yang muncul dan hitung kekerapan dalam <strong>Lajur 3</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border-4 border-rose-500 shadow-md">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-11 h-11 rounded-2xl bg-rose-600 text-white font-extrabold text-xl flex items-center justify-center shadow-sm">4</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">Langkah 4: Semak Baris Jumlah Terakhir</h3>
+                    </div>
+                    <p class="text-[19px] font-bold text-slate-950 leading-snug">
+                        Jumlahkan semua kekerapan dan pastikan nilainya <strong>sama dengan jumlah keseluruhan data yang dikumpul</strong> pada <strong>baris jadual terakhir (Jumlah)</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Jadual Kekerapan Kosong Sebenar dengan Kepala Lajur 1 Boleh Ditaip Terus -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-slate-950 max-w-4xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-950">Jadual Kekerapan</h3>
+                        <p class="text-sm sm:text-base font-bold text-slate-700">Klik kepala lajur pertama untuk menulis tajuk data (cth: <em>Bilangan anak</em>), kemudian isi data & gundalan.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="addFreqRow('table1')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm flex items-center gap-1.5 transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Tambah Baris</span>
+                        </button>
+                        <button onclick="clearFreqTable('table1')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-950 font-extrabold text-sm flex items-center gap-1.5 transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Kosongkan Jadual</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border-2 border-slate-950 text-base sm:text-lg">
+                        <thead>
+                            <tr class="bg-amber-200 border-b-2 border-slate-950">
+                                <th class="border-r-2 border-slate-950 p-1.5 w-1/3 text-center font-extrabold text-slate-950">
+                                    <div class="relative flex items-center justify-center">
+                                        <input id="headerInput-table1" type="text" oninput="updateTableHeader('table1', this.value)" placeholder="Data (klik & tulis tajuk data...)" aria-label="Tajuk Lajur Data" class="w-full px-3 py-1.5 pr-8 text-center font-extrabold text-slate-950 placeholder:text-slate-700 placeholder:font-bold bg-amber-100/80 hover:bg-white focus:bg-white border-2 border-dashed border-amber-600 focus:border-solid focus:border-purple-600 rounded-xl focus:outline-none transition">
+                                        <i data-lucide="pencil" class="w-4 h-4 text-slate-700 pointer-events-none absolute right-2.5"></i>
+                                    </div>
+                                </th>
+                                <th class="border-r-2 border-slate-950 p-3 w-5/12 text-center font-extrabold text-slate-950">Gundalan</th>
+                                <th class="p-3 w-1/4 text-center font-extrabold text-slate-950">Kekerapan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-table1" class="divide-y-2 divide-slate-950">
+                            <!-- Baris kosong sebenar dijana oleh JS -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-slate-100 border-t-2 border-slate-950 font-extrabold text-slate-950">
+                                <td colspan="2" class="border-r-2 border-slate-950 p-3 text-right pr-5 text-lg">Jumlah</td>
+                                <td id="totalFreq-table1" class="p-3 text-center text-xl"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLAID 7: AKTIVITI KUMPULAN (ARAHAN SIAP + 2 RODA PUTARAN) -->
+        <!-- ========================================================= -->
+        <section id="slide-6" class="slide-container">
+            <div class="mb-5">
+                <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-200 via-amber-200 to-cyan-200 border-2 border-purple-500 text-slate-950 text-xs sm:text-sm font-extrabold uppercase tracking-wide">Slaid 7 • Aktiviti Kumpulan (2 Roda Putaran)</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 mt-2">Aktiviti Pengumpulan Data & Jadual Kekerapan</h2>
+            </div>
+
+            <!-- 1. 3 ARAHAN AKTIVITI DIPAPARKAN SIAP-SIAP SEBELUM RODA DIPUTAR -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border-4 border-purple-500 mb-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center">
+                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        </span>
+                        <span>Arahan Aktiviti Kumpulan (Baca Dahulu Sebelum Putar Roda):</span>
+                    </h3>
+                    <span class="px-3.5 py-1 rounded-full bg-amber-200 border-2 border-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm">
+                        Kertas Majong & Ruang Digital
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-400 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-sky-600 text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">1</span>
+                        <p class="text-base font-extrabold text-slate-950">
+                            Tentukan <strong>kaedah pengumpulan data yang sesuai</strong>.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pink-50 border-2 border-pink-400 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pink-600 text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">2</span>
+                        <p class="text-base font-extrabold text-slate-950">
+                            Kumpulkan data bagi <strong>15 orang murid</strong> dalam kelas ini berdasarkan soalan yang dipilih.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center flex-shrink-0">3</span>
+                        <p class="text-base font-extrabold text-slate-950">
+                            Bina <strong>jadual kekerapan</strong> berdasarkan data yang diberi (di atas <strong>kertas majong kumpulan</strong> masing-masing atau <strong>ruang digital</strong>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. DUA RODA PUTARAN BERSEBELAHAN (RODA 1 & RODA 2) -->
+            <div class="bg-gradient-to-r from-purple-100 via-pink-50 to-amber-100 rounded-3xl p-6 sm:p-7 shadow-xl border-4 border-amber-400 mb-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-slate-950">Putar Kedua-dua Roda untuk Mendapat 2 Soalan Berlainan</h3>
+                        <p class="text-sm sm:text-base font-bold text-slate-700">Setiap kumpulan memutar Roda 1 dan Roda 2 untuk memperoleh 2 topik kajian yang berbeza.</p>
+                    </div>
+                    <button id="spinBothBtn" onclick="spinBothWheels()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center gap-2 transition transform hover:scale-105">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        <span>Putar Kedua-dua Roda!</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <!-- RODA 1 -->
+                    <div class="bg-white rounded-3xl p-5 border-4 border-pink-400 shadow-md flex flex-col items-center">
+                        <span class="px-4 py-1 rounded-full bg-pink-600 text-white font-extrabold text-xs uppercase tracking-wider mb-3">Roda 1 • Soalan 1</span>
+                        <div class="wheel-pointer z-20 -mb-2.5"></div>
+                        <div class="relative w-60 h-60 sm:w-64 sm:h-64 rounded-full shadow-xl border-6 border-slate-950 overflow-hidden bg-slate-950">
+                            <canvas id="wheelCanvas1" width="280" height="280" class="w-full h-full"></canvas>
+                        </div>
+                        <button id="spinBtn1" onclick="spinSingleWheel(1)" class="mt-5 w-full max-w-xs px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-extrabold text-base sm:text-lg shadow-md flex items-center justify-center gap-2 transition transform hover:scale-103">
+                            <i data-lucide="play" class="w-5 h-5"></i>
+                            <span>Putar Roda 1</span>
+                        </button>
+                        <div class="mt-4 w-full p-3.5 rounded-2xl bg-pink-50 border-2 border-pink-300 text-center">
+                            <span class="text-xs font-extrabold uppercase text-pink-700 block">Soalan 1 Terpilih:</span>
+                            <p id="selectedTopicText1" class="text-base sm:text-lg font-extrabold text-slate-500 italic mt-0.5">Belum diputar...</p>
+                        </div>
+                    </div>
+
+                    <!-- RODA 2 -->
+                    <div class="bg-white rounded-3xl p-5 border-4 border-sky-400 shadow-md flex flex-col items-center">
+                        <span class="px-4 py-1 rounded-full bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider mb-3">Roda 2 • Soalan 2</span>
+                        <div class="wheel-pointer z-20 -mb-2.5"></div>
+                        <div class="relative w-60 h-60 sm:w-64 sm:h-64 rounded-full shadow-xl border-6 border-slate-950 overflow-hidden bg-slate-950">
+                            <canvas id="wheelCanvas2" width="280" height="280" class="w-full h-full"></canvas>
+                        </div>
+                        <button id="spinBtn2" onclick="spinSingleWheel(2)" class="mt-5 w-full max-w-xs px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-base sm:text-lg shadow-md flex items-center justify-center gap-2 transition transform hover:scale-103">
+                            <i data-lucide="play" class="w-5 h-5"></i>
+                            <span>Putar Roda 2</span>
+                        </button>
+                        <div class="mt-4 w-full p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 text-center">
+                            <span class="text-xs font-extrabold uppercase text-sky-700 block">Soalan 2 Terpilih:</span>
+                            <p id="selectedTopicText2" class="text-base sm:text-lg font-extrabold text-slate-500 italic mt-0.5">Belum diputar...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. RUANG KERJA DIGITAL DWI-SOALAN (TAB SOALAN 1 & TAB SOALAN 2) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-emerald-500">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-200">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">Ruang Kerja Digital Dwi-Soalan</span>
+                        <h3 class="text-2xl font-extrabold text-slate-950">Semak Kaedah, Kumpul Data 15 Murid & Jadual Kekerapan</h3>
+                    </div>
+                    <!-- Tab Penukar Soalan 1 & Soalan 2 -->
+                    <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-300">
+                        <button id="tabBtn-1" onclick="switchActiveWheelTab(1)" class="px-4 py-2 rounded-xl bg-pink-600 text-white font-extrabold text-sm shadow-sm transition">
+                            Soalan 1 (Roda 1)
+                        </button>
+                        <button id="tabBtn-2" onclick="switchActiveWheelTab(2)" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-white font-extrabold text-sm transition">
+                            Soalan 2 (Roda 2)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="digitalWorkspaceBody">
+                    <!-- Kandungan Ruang Kerja Digital dijana secara dinamik oleh JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- BAR NAVIGASI BAWAH                                        -->
+    <!-- ========================================================= -->
+    <footer class="bg-white/95 backdrop-blur-md border-t-2 border-purple-200 py-3.5 px-4 sticky bottom-0 z-30 shadow-inner">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <button id="prevBtn" onclick="changeSlide(-1)" class="px-5 sm:px-7 py-2.5 rounded-2xl bg-amber-200 hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-extrabold text-sm sm:text-base flex items-center gap-2 border-2 border-amber-400 transition">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                <span>Sebelumnya</span>
+            </button>
+
+            <div class="flex items-center gap-2.5">
+                <span id="footerSlideCounter" class="px-3.5 py-1 rounded-xl bg-purple-700 text-white font-extrabold text-xs sm:text-sm">1 / 7</span>
+                <div class="hidden sm:flex items-center gap-2" id="slideDots">
+                    <!-- Titik indikator slaid dijana oleh JS -->
+                </div>
+            </div>
+
+            <button id="nextBtn" onclick="changeSlide(1)" class="px-5 sm:px-7 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base flex items-center gap-2 shadow-md shadow-purple-500/25 transition">
+                <span>Seterusnya</span>
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- SKRIP INTERAKTIF, WEB AUDIO API & LOGIK APLIKASI          -->
+    <!-- ========================================================= -->
+    <script>
+        // ==========================================
+        // 1. WEB AUDIO API (KESAN BUNYI SINTETIK SAHAJA, TIADA TTS)
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const iconWrap = document.getElementById('soundIconWrap');
+            const label = document.getElementById('soundLabel');
+            if (isMuted) {
+                iconWrap.innerHTML = '<i data-lucide="volume-x" class="w-4 h-4 text-rose-600"></i>';
+                label.textContent = 'Bunyi: Senyap';
+            } else {
+                iconWrap.innerHTML = '<i data-lucide="volume-2" class="w-4 h-4 text-emerald-700"></i>';
+                label.textContent = 'Bunyi: Hidup';
+                playClickSound();
+            }
+            lucide.createIcons();
+        }
+
+        function playClickSound() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.07);
+            } catch (e) {}
+        }
+
+        function playTallySound() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(750, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.09);
+            } catch (e) {}
+        }
+
+        function playWheelTick() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(340, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.035);
+            } catch (e) {}
+        }
+
+        function playApplauseAndSuccess() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                const now = audioCtx.currentTime;
+
+                // Melodi kejayaan ceria
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+                    gain.gain.setValueAtTime(0.2, now + idx * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.09);
+                    osc.stop(now + idx * 0.09 + 0.35);
+                });
+
+                // Bunyi tepuk tangan sintetik (white noise burst berulang)
+                const bufferSize = Math.floor(audioCtx.sampleRate * 0.06);
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                for (let c = 0; c < 18; c++) {
+                    const clapTime = now + Math.random() * 1.1;
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = noiseBuffer;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 1150 + Math.random() * 650;
+                    filter.Q.value = 1.2;
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.22, clapTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, clapTime + 0.055);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start(clapTime);
+                }
+            } catch (e) {}
+        }
+
+        function playWrongBuzzer() {
+            if (isMuted) return;
+            try {
+                ensureAudioContext();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(165, now);
+                osc.frequency.linearRampToValueAtTime(115, now + 0.42);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.44);
+            } catch (e) {}
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ec4899', '#facc15', '#10b981', '#0ea5e9', '#8b5cf6', '#f97316'];
+            for (let i = 0; i < 42; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3300);
+            }
+        }
+
+        // ==========================================
+        // 2. NAVIGASI 7 SLAID
+        // ==========================================
+        const totalSlides = 7;
+        let currentSlide = 0;
+
+        function initNavigation() {
+            const slideDots = document.getElementById('slideDots');
+            slideDots.innerHTML = '';
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.id = `slide-dot-${i}`;
+                dot.onclick = () => goToSlide(i);
+                dot.title = `Slaid ${i + 1}`;
+                dot.className = 'h-3 rounded-full transition-all duration-300';
+                slideDots.appendChild(dot);
+            }
+            updateSlideUI();
+        }
+
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            playClickSound();
+            document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+            currentSlide = index;
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            updateSlideUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        function updateSlideUI() {
+            const isFirst = currentSlide === 0;
+            const isLast = currentSlide === totalSlides - 1;
+
+            document.getElementById('prevBtn').disabled = isFirst;
+            document.getElementById('nextBtn').disabled = isLast;
+            document.getElementById('topSlideIndicator').textContent = `Slaid ${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('footerSlideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+            const pct = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.getElementById(`slide-dot-${i}`);
+                if (!dot) continue;
+                if (i === currentSlide) {
+                    dot.className = 'w-8 h-3 rounded-full bg-purple-600 transition-all duration-300';
+                } else {
+                    dot.className = 'w-3 h-3 rounded-full bg-slate-300 hover:bg-purple-400 transition-all duration-300';
+                }
+            }
+        }
+
+        // ==========================================
+        // 3. PETA BUIH SLAID 3 & KLASIFIKASI DATA SLAID 4
+        // ==========================================
+        const bubbleItems = [
+            {
+                tag: "Konsep Asas • Buih 1",
+                title: "Soalan Statistik",
+                desc: "Soalan yang boleh dijawab dengan mengumpul data dan terdapat keragaman atau kebolehubahan dalam data tersebut.",
+                exampleHTML: `
+                    <span class="text-cyan-700 uppercase text-xs block">Contoh & Bukan Contoh dalam Nota:</span>
+                    <p class="text-emerald-900">✓ <strong>Soalan Statistik:</strong> "Berapakah tinggi murid dalam Kelas 1 Amanah?" (150 cm, 156 cm, 164 cm...)</p>
+                    <p class="text-emerald-900">✓ <strong>Soalan Statistik:</strong> "Apakah makanan kegemaran murid Kelas 1 Amanah?" (Nasi lemak, mi goreng, laksa...)</p>
+                    <p class="text-rose-800">✗ <strong>Bukan Soalan Statistik:</strong> "Berapakah tinggi Rosmee?" (Hanya 1 nilai tunggal, tiada keragaman data)</p>
+                `,
+                icon: "help-circle",
+                bgIcon: "bg-cyan-600"
+            },
+            {
+                tag: "Kaedah Pengumpulan Data 1",
+                title: "Temu bual",
+                desc: "Menyoal responden secara bersemuka atau lisan dan mencatat jawapan mereka secara langsung.",
+                exampleHTML: `
+                    <span class="text-pink-700 uppercase text-xs block">Contoh dalam Nota:</span>
+                    <p>Menemu bual rakan sekelas tentang <strong>cara murid datang ke sekolah</strong> (bas, kereta, berjalan kaki, motosikal).</p>
+                `,
+                icon: "messages-square",
+                bgIcon: "bg-pink-600"
+            },
+            {
+                tag: "Kaedah Pengumpulan Data 2",
+                title: "Tinjauan",
+                desc: "Mengedarkan borang soal selidik atau senarai pilihan kepada sekumpulan responden untuk diisi.",
+                exampleHTML: `
+                    <span class="text-sky-700 uppercase text-xs block">Contoh dalam Nota:</span>
+                    <p>Mengedarkan borang soal selidik tentang <strong>program televisyen yang digemari oleh setiap murid</strong> (Drama, Sukan, Kartun, Dokumentari).</p>
+                `,
+                icon: "clipboard-check",
+                bgIcon: "bg-sky-600"
+            },
+            {
+                tag: "Kaedah Pengumpulan Data 3",
+                title: "Pemerhatian",
+                desc: "Memerhati dan merekod kejadian, tingkah laku atau bilangan objek tanpa mengganggu subjek yang diperhatikan.",
+                exampleHTML: `
+                    <span class="text-amber-700 uppercase text-xs block">Contoh dalam Nota:</span>
+                    <p>Memerhati dan mengira <strong>bilangan kereta yang melalui satu persimpangan jalan raya setiap jam</strong>.</p>
+                `,
+                icon: "eye",
+                bgIcon: "bg-amber-600"
+            },
+            {
+                tag: "Kaedah Pengumpulan Data 4",
+                title: "Eksperimen",
+                desc: "Menjalankan uji kaji atau penyiasatan saintifik dengan alat pengukuran untuk merekod bacaan data.",
+                exampleHTML: `
+                    <span class="text-emerald-700 uppercase text-xs block">Contoh dalam Nota:</span>
+                    <p>Mengukur dan mencatat <strong>suhu air panas yang menyejuk setiap lima minit</strong> menggunakan termometer.</p>
+                `,
+                icon: "flask-conical",
+                bgIcon: "bg-emerald-600"
+            }
+        ];
+
+        function selectBubble(idx) {
+            playClickSound();
+            const item = bubbleItems[idx];
+            const panel = document.getElementById('bubbleDetailPanel');
+            const iconBox = document.getElementById('bubbleDetailIcon');
+
+            panel.classList.remove('animate-pop');
+            void panel.offsetWidth;
+            panel.classList.add('animate-pop');
+
+            iconBox.className = `w-12 h-12 rounded-2xl ${item.bgIcon} text-white flex items-center justify-center flex-shrink-0 shadow-sm`;
+            iconBox.innerHTML = `<i data-lucide="${item.icon}" class="w-6 h-6"></i>`;
+            document.getElementById('bubbleDetailTag').textContent = item.tag;
+            document.getElementById('bubbleDetailTitle').textContent = item.title;
+            document.getElementById('bubbleDetailDesc').textContent = item.desc;
+            document.getElementById('bubbleDetailExample').innerHTML = item.exampleHTML;
+            lucide.createIcons();
+        }
+
+        function revealDataExamples() {
+            playClickSound();
+            document.getElementById('catExamplesBox').classList.remove('hidden');
+            document.getElementById('numExamplesBox').classList.remove('hidden');
+            document.getElementById('revealDataExamplesBtn').classList.add('hidden');
+            document.getElementById('revealNumericTypesBtn').classList.remove('hidden');
+        }
+
+        function revealNumericSubtypes() {
+            playClickSound();
+            const section = document.getElementById('numericSubtypesSection');
+            section.classList.remove('hidden');
+            document.getElementById('revealNumericTypesBtn').classList.add('hidden');
+            section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function revealSubtypeExample(subtype) {
+            playClickSound();
+            document.getElementById(`${subtype}-example-box`).classList.remove('hidden');
+            document.getElementById(`btn-${subtype}-example`).classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. KUIZ INTERAKTIF 5 SOALAN (SLAID 5)
+        // ==========================================
+        const quizQuestions = [
+            {
+                question: "1. Suhu badan setiap murid",
+                answer: "selanjar",
+                explanation: "Suhu badan diukur mengikut skala yang berterusan dan boleh mengambil nilai perpuluhan (cth: 36.8 °C), maka ia ialah Data Numerik (Selanjar)."
+            },
+            {
+                question: "2. Bilangan pokok yang ditanam di setiap daerah",
+                answer: "diskret",
+                explanation: "Bilangan pokok dibilang dalam unit keseluruhan (nombor bulat), maka ia ialah Data Numerik (Diskret)."
+            },
+            {
+                question: "3. Punca kemalangan di jalan raya",
+                answer: "kategori",
+                explanation: "Punca kemalangan mengukur ciri-ciri dan tidak boleh diukur secara berangka, maka ia ialah Data Kategori."
+            },
+            {
+                question: "4. Masa penggunaan Internet",
+                answer: "selanjar",
+                explanation: "Masa diukur mengikut skala yang berterusan (cth: 1.5 jam atau 45.2 minit), maka ia ialah Data Numerik (Selanjar)."
+            },
+            {
+                question: "5. Bilangan setem yang dikumpul oleh setiap murid",
+                answer: "diskret",
+                explanation: "Bilangan setem diperoleh dengan membilang dalam unit keseluruhan, maka ia ialah Data Numerik (Diskret)."
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function loadQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[currentQuizIdx];
+            document.getElementById('quizProgressText').textContent = `Soalan ${currentQuizIdx + 1} daripada ${quizQuestions.length}`;
+            document.getElementById('quizQuestionText').textContent = q.question;
+            document.getElementById('quizFeedbackBox').classList.add('hidden');
+            document.getElementById('nextQuizBtn').classList.add('hidden');
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.disabled = false;
+            });
+        }
+
+        function submitQuizAnswer(selectedType) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIdx];
+            const isCorrect = selectedType === q.answer;
+            const card = document.getElementById('quizCardContainer');
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            const feedbackIcon = document.getElementById('quizFeedbackIcon');
+            const feedbackTitle = document.getElementById('quizFeedbackTitle');
+            const feedbackDesc = document.getElementById('quizFeedbackDesc');
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.disabled = true);
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500');
+            card.classList.remove('animate-pop', 'animate-shake');
+            void card.offsetWidth;
+
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quizScoreBadge').textContent = quizScore;
+                playApplauseAndSuccess();
+                triggerConfetti();
+                card.classList.add('animate-pop');
+
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-500');
+                feedbackIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-600"></i>';
+                feedbackTitle.textContent = 'Tahniah! Jawapan Anda Betul!';
+                feedbackTitle.className = 'text-xl sm:text-2xl font-extrabold text-emerald-900';
+                feedbackDesc.textContent = q.explanation;
+                feedbackDesc.className = 'text-base sm:text-lg font-bold text-emerald-950 mt-1';
+            } else {
+                playWrongBuzzer();
+                card.classList.add('animate-shake');
+
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-500');
+                feedbackIcon.innerHTML = '<i data-lucide="x-circle" class="w-8 h-8 text-rose-600"></i>';
+                feedbackTitle.textContent = 'Kurang Tepat! Cuba Teliti Semula.';
+                feedbackTitle.className = 'text-xl sm:text-2xl font-extrabold text-rose-900';
+                feedbackDesc.textContent = q.explanation;
+                feedbackDesc.className = 'text-base sm:text-lg font-bold text-rose-950 mt-1';
+            }
+
+            lucide.createIcons();
+            const nextBtn = document.getElementById('nextQuizBtn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = (currentQuizIdx === quizQuestions.length - 1) ? 'Lihat Keputusan Kuiz' : 'Soalan Seterusnya';
+        }
+
+        function nextQuizQuestion() {
+            playClickSound();
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx++;
+                loadQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quizActiveView').classList.add('hidden');
+            const resultView = document.getElementById('quizResultView');
+            resultView.classList.remove('hidden');
+            resultView.classList.add('animate-pop');
+
+            document.getElementById('finalQuizScore').textContent = quizScore;
+            const badgeIcon = document.getElementById('quizResultBadgeIcon');
+            const msgBox = document.getElementById('criteriaAchievementMsg');
+
+            if (quizScore >= 4) {
+                playApplauseAndSuccess();
+                triggerConfetti();
+                badgeIcon.className = 'w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-5 shadow-lg bg-emerald-500 text-white';
+                badgeIcon.innerHTML = '<i data-lucide="trophy" class="w-12 h-12"></i>';
+                msgBox.className = 'max-w-xl mx-auto p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-extrabold text-lg sm:text-xl mb-7';
+                msgBox.textContent = 'Tahniah! Anda telah berjaya mencapai Kriteria Kejayaan 1 (sekurang-kurangnya 4 daripada 5 betul)!';
+            } else {
+                badgeIcon.className = 'w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-5 shadow-lg bg-amber-400 text-slate-950';
+                badgeIcon.innerHTML = '<i data-lucide="star" class="w-12 h-12"></i>';
+                msgBox.className = 'max-w-xl mx-auto p-5 rounded-2xl border-2 border-amber-500 bg-amber-50 text-slate-950 font-extrabold text-lg sm:text-xl mb-7';
+                msgBox.textContent = 'Teruskan usaha! Cuba ulang kuiz untuk mencapai sekurang-kurangnya 4 daripada 5 jawapan betul.';
+            }
+            lucide.createIcons();
+        }
+
+        function restartQuiz() {
+            playClickSound();
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quizScoreBadge').textContent = '0';
+            document.getElementById('quizResultView').classList.add('hidden');
+            document.getElementById('quizActiveView').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // ==========================================
+        // 5. JADUAL KEKERAPAN KOSONG SEBENAR (SLAID 6 & 7)
+        //    KEPALA LAJUR 1 BOLEH DIKLIK & DITAIP TERUS
+        // ==========================================
+        const tablesData = {
+            table1: {
+                headerTitle: '',
+                rows: [
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 }
+                ]
+            },
+            wheelTable1: {
+                headerTitle: '',
+                rows: [
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 }
+                ]
+            },
+            wheelTable2: {
+                headerTitle: '',
+                rows: [
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 }
+                ]
+            }
+        };
+
+        function escapeAttr(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function updateTableHeader(tableId, newTitle) {
+            if (tablesData[tableId]) {
+                tablesData[tableId].headerTitle = newTitle;
+            }
+        }
+
+        function renderTallySVG(count) {
+            if (count === 0) return '';
+            let html = '<div class="flex flex-wrap items-center gap-1.5">';
+            const groupsOfFive = Math.floor(count / 5);
+            const remainder = count % 5;
+
+            for (let g = 0; g < groupsOfFive; g++) {
+                html += `
+                <span class="tally-group" title="5">
+                    <svg width="34" height="22" viewBox="0 0 34 22">
+                        <line x1="4" y1="2" x2="4" y2="20" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="10" y1="2" x2="10" y2="20" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="16" y1="2" x2="16" y2="20" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="22" y1="2" x2="22" y2="20" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="1" y1="18" x2="27" y2="4" stroke="#e11d48" stroke-width="2.8" stroke-linecap="round"/>
+                    </svg>
+                </span>`;
+            }
+
+            if (remainder > 0) {
+                const width = remainder * 7 + 4;
+                let lines = '';
+                for (let r = 0; r < remainder; r++) {
+                    const x = 4 + (r * 6);
+                    lines += `<line x1="${x}" y1="2" x2="${x}" y2="20" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>`;
+                }
+                html += `<span class="tally-group" title="${remainder}"><svg width="${width}" height="22" viewBox="0 0 ${width} 22">${lines}</svg></span>`;
+            }
+
+            html += '</div>';
+            return html;
+        }
+
+        function renderFreqTable(tableId) {
+            const tableObj = tablesData[tableId];
+            if (!tableObj) return;
+
+            const headerInput = document.getElementById(`headerInput-${tableId}`);
+            if (headerInput && headerInput.value !== tableObj.headerTitle) {
+                headerInput.value = tableObj.headerTitle;
+            }
+
+            const tbody = document.getElementById(`tbody-${tableId}`);
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            let total = 0;
+
+            tableObj.rows.forEach((row, idx) => {
+                total += row.count;
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-amber-50/40 transition group';
+                tr.innerHTML = `
+                    <td class="border-r-2 border-slate-950 p-2">
+                        <input type="text" value="${escapeAttr(row.label)}" onchange="updateRowLabel('${tableId}', ${idx}, this.value)" class="w-full px-2 py-1 text-center font-bold text-slate-950 bg-transparent focus:bg-amber-50 focus:outline-none rounded">
+                    </td>
+                    <td class="border-r-2 border-slate-950 p-2">
+                        <div class="flex items-center justify-between gap-2 min-h-[34px]">
+                            <div onclick="adjustTally('${tableId}', ${idx}, 1)" class="flex-grow min-h-[30px] flex items-center justify-center cursor-pointer rounded hover:bg-slate-100 px-2" title="Klik untuk tambah gundalan">
+                                ${renderTallySVG(row.count)}
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="adjustTally('${tableId}', ${idx}, 1)" class="px-2 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-xs shadow-sm transition" title="Tambah 1 Gundalan">
+                                    +1
+                                </button>
+                                <button onclick="adjustTally('${tableId}', ${idx}, -1)" class="px-2 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-900 font-extrabold text-xs transition" title="Tolak 1 Gundalan">
+                                    -1
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-2 text-center">
+                        <input type="number" min="0" value="${row.count > 0 ? row.count : ''}" onchange="setDirectFreq('${tableId}', ${idx}, this.value)" class="w-full text-center px-2 py-1 font-extrabold text-slate-950 bg-transparent focus:bg-amber-50 focus:outline-none rounded">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const totalCell = document.getElementById(`totalFreq-${tableId}`);
+            if (totalCell) {
+                totalCell.textContent = total > 0 ? total : '';
+            }
+        }
+
+        function updateRowLabel(tableId, idx, newVal) {
+            tablesData[tableId].rows[idx].label = newVal;
+        }
+
+        function adjustTally(tableId, idx, delta) {
+            const current = tablesData[tableId].rows[idx].count;
+            if (current + delta < 0) return;
+            tablesData[tableId].rows[idx].count = current + delta;
+            if (delta > 0) playTallySound(); else playClickSound();
+            renderFreqTable(tableId);
+        }
+
+        function setDirectFreq(tableId, idx, val) {
+            const num = Math.max(0, parseInt(val) || 0);
+            tablesData[tableId].rows[idx].count = num;
+            playClickSound();
+            renderFreqTable(tableId);
+        }
+
+        function addFreqRow(tableId) {
+            playClickSound();
+            tablesData[tableId].rows.push({ label: '', count: 0 });
+            renderFreqTable(tableId);
+        }
+
+        function clearFreqTable(tableId, preserveHeader = false) {
+            playClickSound();
+            const currentHeader = preserveHeader ? tablesData[tableId].headerTitle : '';
+            tablesData[tableId] = {
+                headerTitle: currentHeader,
+                rows: [
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 },
+                    { label: '', count: 0 }
+                ]
+            };
+            renderFreqTable(tableId);
+        }
+
+        // ==========================================
+        // 6. DUA RODA PUTARAN & RUANG KERJA DIGITAL (SLAID 7)
+        // ==========================================
+        const topicsBank = [
+            {
+                id: "cara_sekolah",
+                text: "Cara murid datang\nke sekolah",
+                full: "Cara murid datang ke sekolah",
+                shortHeader: "Cara ke sekolah",
+                options: ["Bas", "Kereta", "Motosikal", "Jalan Kaki", "Basikal"],
+                recommendedMethods: ["Temu bual", "Tinjauan"],
+                methodNote: "Temu bual atau Tinjauan amat sesuai kerana kita menyoal 15 orang rakan sekelas tentang cara mereka datang ke sekolah."
+            },
+            {
+                id: "rumah_sukan",
+                text: "Warna rumah sukan\nmurid-murid",
+                full: "Warna rumah sukan murid-murid",
+                shortHeader: "Warna rumah sukan",
+                options: ["Merah", "Biru", "Hijau", "Kuning"],
+                recommendedMethods: ["Temu bual", "Tinjauan"],
+                methodNote: "Temu bual atau Tinjauan sesuai digunakan untuk mendapatkan maklumat warna rumah sukan daripada setiap murid."
+            },
+            {
+                id: "bulan_lahir",
+                text: "Bulan kelahiran\nmurid-murid",
+                full: "Bulan kelahiran murid-murid",
+                shortHeader: "Bulan kelahiran",
+                options: ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"],
+                recommendedMethods: ["Temu bual", "Tinjauan"],
+                methodNote: "Temu bual atau Tinjauan (soal selidik ringkas) paling tepat untuk mengumpul data bulan kelahiran 15 orang murid."
+            }
+        ];
+
+        const wheel1Segments = [
+            { ...topicsBank[0], color: "#facc15", textColor: "#0f172a" },
+            { ...topicsBank[1], color: "#ec4899", textColor: "#ffffff" },
+            { ...topicsBank[2], color: "#0ea5e9", textColor: "#ffffff" },
+            { ...topicsBank[0], color: "#10b981", textColor: "#ffffff" },
+            { ...topicsBank[1], color: "#f97316", textColor: "#ffffff" },
+            { ...topicsBank[2], color: "#8b5cf6", textColor: "#ffffff" }
+        ];
+
+        const wheel2Segments = [
+            { ...topicsBank[1], color: "#f43f5e", textColor: "#ffffff" },
+            { ...topicsBank[2], color: "#06b6d4", textColor: "#ffffff" },
+            { ...topicsBank[0], color: "#eab308", textColor: "#0f172a" },
+            { ...topicsBank[1], color: "#a855f7", textColor: "#ffffff" },
+            { ...topicsBank[2], color: "#14b8a6", textColor: "#ffffff" },
+            { ...topicsBank[0], color: "#6366f1", textColor: "#ffffff" }
+        ];
+
+        const wheelStates = {
+            1: {
+                segments: wheel1Segments,
+                angle: 0,
+                spinning: false,
+                selectedTopic: null,
+                methodFeedback: null,
+                students: []
+            },
+            2: {
+                segments: wheel2Segments,
+                angle: 0,
+                spinning: false,
+                selectedTopic: null,
+                methodFeedback: null,
+                students: []
+            }
+        };
+
+        let activeWheelTab = 1;
+
+        function drawWheelByNumber(wheelNum) {
+            const canvas = document.getElementById(`wheelCanvas${wheelNum}`);
+            if (!canvas) return;
+            const state = wheelStates[wheelNum];
+            const segments = state.segments;
+            const rotationAngle = state.angle;
+
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = centerX - 6;
+            const arc = (2 * Math.PI) / segments.length;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            segments.forEach((seg, i) => {
+                const startAngle = rotationAngle + i * arc;
+                const endAngle = startAngle + arc;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = seg.color;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = seg.textColor;
+                ctx.font = "bold 12px Plus Jakarta Sans, sans-serif";
+
+                const lines = seg.text.split('\n');
+                lines.forEach((line, lIdx) => {
+                    ctx.fillText(line, radius - 14, (lIdx - (lines.length - 1) / 2) * 15 + 4);
+                });
+                ctx.restore();
+            });
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 24, 0, 2 * Math.PI);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#facc15';
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`RODA ${wheelNum}`, centerX, centerY + 3.5);
+        }
+
+        function getSegmentAtAngle(segments, angle) {
+            const pointerAngle = 1.5 * Math.PI;
+            const normalizedAngle = (pointerAngle - (angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            const arc = (2 * Math.PI) / segments.length;
+            const idx = Math.floor(normalizedAngle / arc) % segments.length;
+            return segments[idx];
+        }
+
+        function spinSingleWheel(wheelNum) {
+            const state = wheelStates[wheelNum];
+            if (state.spinning) return;
+            state.spinning = true;
+            playClickSound();
+
+            const btn = document.getElementById(`spinBtn${wheelNum}`);
+            btn.disabled = true;
+            btn.classList.add('opacity-65');
+
+            const extraSpins = 5 + Math.random() * 4;
+            let targetAngle = state.angle + extraSpins * 2 * Math.PI;
+
+            // Pastikan Roda 2 mendapat soalan yang berlainan daripada Roda 1 jika Roda 1 sudah dipilih
+            const otherWheelNum = wheelNum === 1 ? 2 : 1;
+            const otherTopic = wheelStates[otherWheelNum].selectedTopic;
+            if (otherTopic) {
+                const arc = (2 * Math.PI) / state.segments.length;
+                let attempts = 0;
+                while (getSegmentAtAngle(state.segments, targetAngle).id === otherTopic.id && attempts < 10) {
+                    targetAngle += arc;
+                    attempts++;
+                }
+            }
+
+            const duration = 3300 + (wheelNum * 250);
+            const startTime = performance.now();
+            const startAngle = state.angle;
+            let lastTickSlice = -1;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                state.angle = startAngle + (targetAngle - startAngle) * easeOut;
+
+                drawWheelByNumber(wheelNum);
+
+                const sliceAngle = (2 * Math.PI) / state.segments.length;
+                const currentSlice = Math.floor(((state.angle % (2 * Math.PI)) + 2 * Math.PI) / sliceAngle);
+                if (currentSlice !== lastTickSlice) {
+                    playWheelTick();
+                    lastTickSlice = currentSlice;
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    state.spinning = false;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-65');
+                    finalizeWheelSpin(wheelNum);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function spinBothWheels() {
+            if (wheelStates[1].spinning || wheelStates[2].spinning) return;
+            spinSingleWheel(1);
+            setTimeout(() => spinSingleWheel(2), 300);
+        }
+
+        function finalizeWheelSpin(wheelNum) {
+            const state = wheelStates[wheelNum];
+            state.selectedTopic = getSegmentAtAngle(state.segments, state.angle);
+            state.methodFeedback = null;
+            state.students = [];
+            clearFreqTable(`wheelTable${wheelNum}`);
+
+            const labelEl = document.getElementById(`selectedTopicText${wheelNum}`);
+            labelEl.className = 'text-base sm:text-lg font-extrabold text-slate-950 mt-0.5 animate-pop';
+            labelEl.textContent = `"${state.selectedTopic.full}"`;
+
+            playApplauseAndSuccess();
+            triggerConfetti();
+
+            switchActiveWheelTab(wheelNum);
+        }
+
+        function switchActiveWheelTab(wheelNum) {
+            activeWheelTab = wheelNum;
+            const tab1 = document.getElementById('tabBtn-1');
+            const tab2 = document.getElementById('tabBtn-2');
+
+            if (wheelNum === 1) {
+                tab1.className = 'px-4 py-2 rounded-xl bg-pink-600 text-white font-extrabold text-sm shadow-sm transition';
+                tab2.className = 'px-4 py-2 rounded-xl text-slate-800 hover:bg-white font-extrabold text-sm transition';
+            } else {
+                tab2.className = 'px-4 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-sm shadow-sm transition';
+                tab1.className = 'px-4 py-2 rounded-xl text-slate-800 hover:bg-white font-extrabold text-sm transition';
+            }
+
+            renderDigitalWorkspace();
+        }
+
+        function renderDigitalWorkspace() {
+            const container = document.getElementById('digitalWorkspaceBody');
+            const state = wheelStates[activeWheelTab];
+            const tableId = `wheelTable${activeWheelTab}`;
+
+            if (!state.selectedTopic) {
+                container.innerHTML = `
+                    <div class="p-8 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 text-center">
+                        <p class="text-lg font-bold text-slate-700">
+                            Sila tekan butang <strong>Putar Roda ${activeWheelTab}</strong> di atas dahulu untuk memaparkan ruang kerja digital bagi Soalan ${activeWheelTab}.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const topic = state.selectedTopic;
+            const count = state.students.length;
+            const pct = (count / 15) * 100;
+            const headerVal = escapeAttr(tablesData[tableId].headerTitle);
+
+            let feedbackHTML = '';
+            if (state.methodFeedback) {
+                const f = state.methodFeedback;
+                const styleClass = f.valid
+                    ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+                    : 'bg-amber-100 border-amber-500 text-amber-950';
+                feedbackHTML = `
+                    <div class="p-3.5 rounded-xl border-2 ${styleClass} text-sm sm:text-base font-extrabold animate-pop">
+                        ${f.message}
+                    </div>
+                `;
+            }
+
+            const quickBtnsHTML = topic.options.map(opt => `
+                <button onclick="addWheelStudentRecord(${activeWheelTab}, '${opt.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+                    <span>+ ${opt}</span>
+                </button>
+            `).join('');
+
+            const chipsHTML = count === 0
+                ? '<span class="text-xs sm:text-sm font-semibold text-slate-500 italic">Klik butang pilihan di atas untuk merekod jawapan murid #1 hingga #15...</span>'
+                : state.students.map((item, idx) => `
+                    <button onclick="removeWheelStudentRecord(${activeWheelTab}, ${idx})" title="Klik untuk padam rekod murid ini" class="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-rose-100 border border-purple-300 hover:border-rose-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 transition">
+                        <span class="text-purple-700">#${idx + 1}</span><span>${item}</span><span class="text-slate-500">×</span>
+                    </button>
+                `).join('');
+
+            container.innerHTML = `
+                <div class="space-y-6 animate-pop">
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-100 via-pink-50 to-sky-100 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-purple-700">Soalan ${activeWheelTab} (Roda ${activeWheelTab}):</span>
+                            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-950">"${topic.full}"</h4>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800">
+                            Kertas Majong & Digital
+                        </span>
+                    </div>
+
+                    <!-- Semakan Arahan 1 -->
+                    <div class="p-5 rounded-2xl bg-sky-50 border-2 border-sky-400 space-y-3">
+                        <h5 class="text-base sm:text-lg font-extrabold text-slate-950">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-600 text-white text-sm mr-2">1</span>
+                            Tentukan Kaedah Pengumpulan Data yang Sesuai:
+                        </h5>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            ${['Temu bual', 'Tinjauan', 'Pemerhatian', 'Eksperimen'].map(m => `
+                                <button onclick="verifyWheelMethod(${activeWheelTab}, '${m}')" class="px-3 py-2.5 rounded-xl bg-white hover:bg-sky-100 border-2 border-sky-300 font-extrabold text-sm text-slate-950 shadow-sm transition">
+                                    ${m}
+                                </button>
+                            `).join('')}
+                        </div>
+                        ${feedbackHTML}
+                    </div>
+
+                    <!-- Pengumpul Data 15 Murid (Arahan 2) -->
+                    <div class="p-5 rounded-2xl bg-pink-50 border-2 border-pink-400 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h5 class="text-base sm:text-lg font-extrabold text-slate-950">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-pink-600 text-white text-sm mr-2">2</span>
+                                Kumpulkan Data bagi 15 Orang Murid (Soalan ${activeWheelTab}):
+                            </h5>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3.5 py-1 rounded-xl ${count === 15 ? 'bg-emerald-600' : 'bg-pink-600'} text-white font-extrabold text-xs sm:text-sm shadow-sm">
+                                    ${count} / 15 Murid
+                                </span>
+                                <button onclick="resetWheelStudents(${activeWheelTab})" class="px-3 py-1 rounded-xl bg-white hover:bg-rose-100 text-rose-700 border border-pink-300 font-extrabold text-xs transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-pink-200 rounded-full h-3 overflow-hidden border border-pink-300">
+                            <div class="bg-gradient-to-r from-pink-500 to-purple-600 h-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1">${quickBtnsHTML}</div>
+
+                        <div class="min-h-[44px] p-3 rounded-xl bg-white border-2 border-pink-200 flex flex-wrap gap-2 items-center">
+                            ${chipsHTML}
+                        </div>
+                    </div>
+
+                    <!-- Jadual Kekerapan Kosong Sebenar dengan Kepala Lajur 1 Boleh Ditaip Terus (Arahan 3) -->
+                    <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h5 class="text-base sm:text-lg font-extrabold text-slate-950">
+                                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm mr-2">3</span>
+                                    Bina Jadual Kekerapan (Soalan ${activeWheelTab}):
+                                </h5>
+                                <p class="text-xs sm:text-sm font-bold text-emerald-950 mt-0.5">Klik kepala lajur pertama untuk menaip tajuk data (cth: <em>${topic.shortHeader}</em>) atau segerakkan terus.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="syncWheelStudentsToTable(${activeWheelTab})" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                                    Segerakkan Data 15 Murid ke Jadual
+                                </button>
+                                <button onclick="addFreqRow('${tableId}')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                                    + Baris
+                                </button>
+                                <button onclick="clearFreqTable('${tableId}')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 border border-slate-300 font-extrabold text-xs sm:text-sm transition">
+                                    Kosongkan
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-3 sm:p-4 border-2 border-slate-950 overflow-x-auto">
+                            <table class="w-full border-collapse border-2 border-slate-950 text-base">
+                                <thead>
+                                    <tr class="bg-amber-200 border-b-2 border-slate-950">
+                                        <th class="border-r-2 border-slate-950 p-1.5 w-1/3 text-center font-extrabold text-slate-950">
+                                            <div class="relative flex items-center justify-center">
+                                                <input id="headerInput-${tableId}" type="text" value="${headerVal}" oninput="updateTableHeader('${tableId}', this.value)" placeholder="Data (cth: ${topic.shortHeader})" aria-label="Tajuk Lajur Data" class="w-full px-3 py-1.5 pr-8 text-center font-extrabold text-slate-950 placeholder:text-slate-700 placeholder:font-bold bg-amber-100/80 hover:bg-white focus:bg-white border-2 border-dashed border-amber-600 focus:border-solid focus:border-purple-600 rounded-xl focus:outline-none transition">
+                                                <i data-lucide="pencil" class="w-4 h-4 text-slate-700 pointer-events-none absolute right-2.5"></i>
+                                            </div>
+                                        </th>
+                                        <th class="border-r-2 border-slate-950 p-2.5 w-5/12 text-center font-extrabold text-slate-950">Gundalan</th>
+                                        <th class="p-2.5 w-1/4 text-center font-extrabold text-slate-950">Kekerapan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-${tableId}" class="divide-y-2 divide-slate-950"></tbody>
+                                <tfoot>
+                                    <tr class="bg-slate-100 border-t-2 border-slate-950 font-extrabold text-slate-950">
+                                        <td colspan="2" class="border-r-2 border-slate-950 p-2.5 text-right pr-4">Jumlah</td>
+                                        <td id="totalFreq-${tableId}" class="p-2.5 text-center text-lg"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            renderFreqTable(tableId);
+            lucide.createIcons();
+        }
+
+        function verifyWheelMethod(wheelNum, methodName) {
+            const state = wheelStates[wheelNum];
+            if (!state.selectedTopic) return;
+            const valid = state.selectedTopic.recommendedMethods.includes(methodName);
+
+            if (valid) {
+                playApplauseAndSuccess();
+                state.methodFeedback = {
+                    valid: true,
+                    message: `✓ Tepat! (${methodName}): ${state.selectedTopic.methodNote}`
+                };
+            } else {
+                playWrongBuzzer();
+                state.methodFeedback = {
+                    valid: false,
+                    message: `✗ Kurang Sesuai (${methodName}): Kaedah ini tidak sesuai untuk menyoal maklumat daripada rakan sekelas. Cuba pilih Temu bual atau Tinjauan.`
+                };
+            }
+            renderDigitalWorkspace();
+        }
+
+        function addWheelStudentRecord(wheelNum, choice) {
+            const state = wheelStates[wheelNum];
+            if (state.students.length >= 15) {
+                playWrongBuzzer();
+                return;
+            }
+            state.students.push(choice);
+            if (state.students.length === 15) {
+                playApplauseAndSuccess();
+                triggerConfetti();
+            } else {
+                playTallySound();
+            }
+            renderDigitalWorkspace();
+        }
+
+        function removeWheelStudentRecord(wheelNum, idx) {
+            playClickSound();
+            wheelStates[wheelNum].students.splice(idx, 1);
+            renderDigitalWorkspace();
+        }
+
+        function resetWheelStudents(wheelNum) {
+            playClickSound();
+            wheelStates[wheelNum].students = [];
+            renderDigitalWorkspace();
+        }
+
+        function syncWheelStudentsToTable(wheelNum) {
+            const state = wheelStates[wheelNum];
+            if (!state.selectedTopic || state.students.length === 0) {
+                playWrongBuzzer();
+                return;
+            }
+            playApplauseAndSuccess();
+
+            const countsMap = {};
+            state.selectedTopic.options.forEach(opt => countsMap[opt] = 0);
+            state.students.forEach(val => {
+                countsMap[val] = (countsMap[val] || 0) + 1;
+            });
+
+            let entries = Object.entries(countsMap);
+            if (state.selectedTopic.options.length > 6) {
+                const nonZero = entries.filter(([, c]) => c > 0);
+                entries = nonZero.length > 0 ? nonZero : entries.slice(0, 5);
+            }
+
+            const tableId = `wheelTable${wheelNum}`;
+            const headerToUse = tablesData[tableId].headerTitle.trim() || state.selectedTopic.shortHeader;
+            tablesData[tableId] = {
+                headerTitle: headerToUse,
+                rows: entries.map(([label, count]) => ({ label, count }))
+            };
+            renderFreqTable(tableId);
+        }
+
+        // Sokongan navigasi papan kekunci (kekunci anak panah kiri / kanan)
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // ==========================================
+        // 7. INISIALISASI PADA MUATAN HALAMAN
+        // ==========================================
+        window.onload = function() {
+            initNavigation();
+            loadQuizQuestion();
+            renderFreqTable('table1');
+            drawWheelByNumber(1);
+            drawWheelByNumber(2);
+            renderDigitalWorkspace();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
